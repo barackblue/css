@@ -1,0 +1,153 @@
+<div class="grid">
+    <!-- BOX 1: DNS ANALYSIS -->
+    <div class="card">
+        <h3>1. DNS Infrastructure <span style="color: #00ff66; font-size: 12px;">● Online</span></h3>
+        <div class="card-meta">Runs <code>nslookup</code> to map targets to live public IP records.</div>
+        
+        <button class="tool-btn" 
+                hx-post="/scan/nslookup" 
+                hx-target="#ns-output" 
+                hx-indicator="#ns-load">
+            Analyze Mapping
+        </button>
+        
+        <div id="ns-load" class="htmx-indicator" style="color: #eab308; font-size:12px; margin-top:10px;">
+            <span class="spinner"></span>Querying core DNS cluster records...
+        </div>
+        <div id="ns-output" class="output-area">Awaiting trigger event...</div>
+    </div>
+
+   <!-- BOX 2: NETWORK SECURITY SCANNING -->
+   <!-- BOX 2: NETWORK SECURITY SCANNING (EXPANDED VIEW) -->
+    <div class="card" style="grid-column: span 2; min-height: 280px; display: flex; flex-direction: column; justify-content: space-between;">
+        <div>
+            <h3>2. Port Surface Discovery <span style="color: #00bcd4; font-size: 12px;">● Online</span></h3>
+            <div class="card-meta" style="margin-bottom: 14px;">Triggers <code>nmap</code> to profile active service layers, configurations, and target daemon versions.</div>
+            
+            <div style="display: flex; gap: 10px; margin-bottom: 12px;">
+                <select id="nmap-mode" name="scan_mode" style="flex-grow: 1; padding: 10px; background: #0c0c12; border: 1px solid #3f3f56; color: #fff; border-radius: 4px; font-size: 13px;">
+                    <option value="basic">Basic Discovery (-F Fast Scan Profile)</option>
+                    <option value="stealth">Deep Stealth Scan (-sS -sV -p- Complete Architecture Matrix)</option>
+                </select>
+                
+                <button class="tool-btn" 
+                        hx-post="/scan/nmap" 
+                        hx-include="#nmap-mode"
+                        hx-target="#nmap-output" 
+                        hx-indicator="#nmap-load"
+                        style="color: #00bcd4; margin: 0; padding: 0 20px;">
+                    Map Active Ports
+                </button>
+            </div>
+        </div>
+        
+        <div style="flex-grow: 1; display: flex; flex-direction: column;">
+            <div id="nmap-load" class="htmx-indicator" style="color: #00bcd4; font-size:12px; margin-bottom: 8px;">
+                <span class="spinner"></span>Engaging Nmap port audit framework execution loops...
+            </div>
+            <!-- Expanded terminal height calculation for improved text tracking readouts -->
+            <div id="nmap-output" class="output-area" style="flex-grow: 1; min-height: 160px; height: 100%; overflow-y: auto;">Awaiting framework trigger matrix event sequence...</div>
+        </div>
+    </div>
+ 
+    <!-- BOX 3: WEB PLATFORM RECON & FINGERPRINTING -->
+    <div class="card">
+        <h3>3. Fingerprinting & Tech Stack <span style="color: #a855f7; font-size: 12px;">● Online</span></h3>
+        <div class="card-meta">Examines network responsiveness, response headers, software stacks, and OS signatures.</div>
+        
+        <div style="margin-bottom: 12px; display: flex; gap: 10px;">
+            <select id="fingerprint-tool" name="tool" style="flex-grow: 1; padding: 8px; background: #0c0c12; border: 1px solid #3f3f56; color: #fff; border-radius: 4px; font-size: 13px;">
+                <option value="ping">ICMP Ping Echo</option>
+                <option value="curl">cURL Header Inspection</option>
+                <option value="whatweb">WhatWeb Tech Profiling</option>
+                <option value="os_detect">Nmap OS Fingerprinting</option>
+            </select>
+            
+            <!-- HTMX dynamically reads the selected dropdown value using include -->
+            <button class="tool-btn" 
+                    hx-post="/scan/fingerprint" 
+                    hx-include="#fingerprint-tool"
+                    hx-target="#fp-output" 
+                    hx-indicator="#fp-load"
+                    style="color: #a855f7; border-color: #3f3f56;">
+                Run Action
+            </button>
+        </div>
+        
+        <div id="fp-load" class="htmx-indicator" style="color: #a855f7; font-size:12px; margin-top:5px; margin-bottom: 10px;">
+            <span class="spinner"></span>Querying active target signature blocks...
+        </div>
+        <div id="fp-output" class="output-area">Awaiting module action choice...</div>
+    </div>
+
+    <!-- BOX 4: LOCAL FILE INCLUSION & PARAMETER FUZZING -->
+    <div class="card">
+        <h3>4. Parameter Fuzzing (ffuf) <span style="color: #f43f5e; font-size: 12px;">● Online</span></h3>
+        <div class="card-meta">Fuzzes URL query parameters for Path Traversal, LFI, and file wrapper inclusion flaws.</div>
+        
+        <div style="display: flex; flex-direction: column; gap: 10px; margin-bottom: 12px;">
+            <div>
+                <label style="font-size: 11px; color: #94a3b8; display: block; margin-bottom: 4px;">Target Fuzzing URI (Must include FUZZ keyword):</label>
+                <!-- Pre-fills with the currently active global session target to make user input smooth -->
+                <input type="text" id="fuzz-url" name="fuzz_url" value="http://example.com/view?file=FUZZ" style="width: 100%; padding: 8px; background: #0c0c12; border: 1px solid #3f3f56; color: #fff; border-radius: 4px; font-size: 13px;">
+            </div>
+            
+            <div>
+                <label style="font-size: 11px; color: #94a3b8; display: block; margin-bottom: 4px;">Wordlist Path (Leave blank to use built-in LFI payloads):</label>
+                <input type="text" id="fuzz-wordlist" name="fuzz_wordlist" placeholder="e.g., /usr/share/wordlists/rockyou.txt" style="width: 100%; padding: 8px; background: #0c0c12; border: 1px solid #3f3f56; color: #fff; border-radius: 4px; font-size: 13px;">
+            </div>
+            
+            <button class="tool-btn" 
+                    hx-post="/scan/ffuf" 
+                    hx-include="#fuzz-url, #fuzz-wordlist"
+                    hx-target="#ffuf-output" 
+                    hx-indicator="#ffuf-load"
+                    style="color: #f43f5e; border-color: #3f3f56; margin-top: 5px;">
+                Launch Fuzzing Engine
+            </button>
+        </div>
+        
+        <div id="ffuf-load" class="htmx-indicator" style="color: #f43f5e; font-size:12px; margin-top:5px; margin-bottom: 10px;">
+            <span class="spinner"></span>Fuzzing active endpoints for input leakage...
+        </div>
+        <div id="ffuf-output" class="output-area">Awaiting fuzz execution initialization...</div>
+    </div>
+    <!-- BOX 4: sqli-->
+    <div class="card" style="grid-column: span 1;">
+        <h3>5. Vulnerability Assessment Engine <span style="color: #ff9f43; font-size: 12px;">● Interception Active</span></h3>
+        <div class="card-meta">Performs context-aware parameter validation utilizing <code>sqlmap</code> and <code>XSStrike</code>.</div>
+        
+        <div style="display: flex; flex-direction: column; gap: 10px; margin-bottom: 12px;">
+            <div style="display: flex; gap: 10px;">
+                <select id="vuln-tool" name="vuln_tool" style="width: 40%; padding: 8px; background: #0c0c12; border: 1px solid #3f3f56; color: #fff; border-radius: 4px; font-size: 13px;">
+                    <option value="sqlmap_get">SQLmap (GET)</option>
+                    <option value="sqlmap_post">SQLmap (POST)</option>
+                    <option value="xsstrike">XSStrike (XSS)</option>
+                </select>
+                <input type="text" id="vuln-param" name="vuln_param" placeholder="POST data (e.g., id=1&user=admin) or query" style="flex-grow: 1; padding: 8px; background: #0c0c12; border: 1px solid #3f3f56; color: #fff; border-radius: 4px; font-size: 13px;">
+            </div>
+
+            <div>
+                <label style="font-size: 11px; color: #94a3b8; display: block; margin-bottom: 4px;">Target Vulnerable URI String:</label>
+                <input type="text" id="vuln-url" name="vuln_url" value="http://example.com/search.php?id=1" style="width: 100%; padding: 8px; background: #0c0c12; border: 1px solid #3f3f56; color: #fff; border-radius: 4px; font-size: 13px;">
+            </div>
+            
+            <button class="tool-btn" 
+                    hx-post="/scan/vuln/launch" 
+                    hx-include="#vuln-tool, #vuln-url, #vuln-param"
+                    hx-target="#vuln-interactive-zone" 
+                    hx-indicator="#vuln-load"
+                    style="color: #ff9f43; border-color: #3f3f56; margin-top: 5px;">
+                Initialize Exploit Scan
+            </button>
+        </div>
+        
+        <div id="vuln-load" class="htmx-indicator" style="color: #ff9f43; font-size:12px; margin-top:5px; margin-bottom: 10px;">
+            <span class="spinner"></span>Starting security analyzer loops...
+        </div>
+        
+        <div id="vuln-interactive-zone">
+            <div class="output-area" style="color: #64748b;">Awaiting assessment trigger sequence...</div>
+        </div>
+    </div>
+</div>

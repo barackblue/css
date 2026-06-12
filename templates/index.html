@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS SecOps Dashboard</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/htmx/1.9.12/htmx.min.js"></script>
+    <style>
+        body { font-family: 'Segoe UI', sans-serif; background: #0c0c12; color: #e2e8f0; margin: 0; padding: 40px; }
+        .container { max-width: 1100px; margin: 0 auto; }
+        h1 { color: #00ff66; font-weight: 700; margin-bottom: 5px; }
+        .subtitle { color: #8892b0; margin-bottom: 30px; }
+        
+        /* Target Setup Panel */
+        .target-box { background: #161622; padding: 20px; border-radius: 8px; border: 1px solid #2d2d3f; margin-bottom: 30px; }
+        input[type="text"] { width: 75%; padding: 12px; background: #0c0c12; border: 1px solid #3f3f56; color: #fff; border-radius: 6px; font-size: 15px; }
+        .set-btn { background: #00ff66; color: #0c0c12; padding: 12px 25px; border: none; border-radius: 6px; cursor: pointer; font-weight: bold; font-size: 15px; float: right; }
+        .set-btn:hover { background: #00dd5d; }
+        
+        /* The Dashboard Module Grid */
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 20px; }
+        
+        /* Interactive Module Card Box Styles */
+        .card { background: #161622; border: 1px solid #2d2d3f; border-radius: 8px; padding: 20px; display: flex; flex-direction: column; transition: transform 0.2s; }
+        .card:hover { transform: translateY(-2px); border-color: #00ff66; }
+        .card h3 { margin-top: 0; color: #f1f5f9; display: flex; justify-content: space-between; align-items: center; }
+        .card-meta { font-size: 13px; color: #64748b; margin-bottom: 15px; }
+        
+        /* Action buttons for each specific card box */
+        .tool-btn { background: #262636; color: #00ff66; border: 1px solid #3f3f56; padding: 8px 14px; border-radius: 4px; cursor: pointer; font-weight: 600; font-size: 13px; text-transform: uppercase; letter-spacing: 0.5px; transition: all 0.2s; }
+        .tool-btn:hover { background: #00ff66; color: #0c0c12; border-color: #00ff66; }
+        
+        /* Live Feedback Elements */
+        .output-area { margin-top: 15px; background: #0c0c12; padding: 12px; border-radius: 4px; border-left: 3px solid #3f3f56; min-height: 40px; font-size: 13px; font-family: monospace; overflow-x: auto; white-space: pre-wrap; }
+        .spinner { display: inline-block; width: 12px; height: 12px; border: 2px solid transparent; border-radius: 50%; border-top-color: currentColor; animation: spin 0.8s linear infinite; margin-right: 6px; }
+        @keyframes spin { to { transform: rotate(360deg); } }
+        
+        .disabled-msg { color: #64748b; font-style: italic; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Cyber Sentinal Central</h1>
+    <div class="subtitle">Security Testing & Reconnaissance Operations Center</div>
+    
+    <!-- Step 1: Define Target Base Scope -->
+    <div class="target-box">
+        <form hx-post="/target/set" hx-target="#dashboard-grid" hx-swap="innerHTML">
+            <input type="text" name="target" placeholder="Enter target url/host (e.g., target-site.com)" required>
+            <button type="submit" class="set-btn">Initialize Modules</button>
+        </form>
+    </div>
+
+    <!-- Step 2: The Core Modules View Layer Wrapper -->
+    <div id="dashboard-grid">
+        <p class="disabled-msg">Provide a target profile above to wake up dashboard scan execution matrix modules.</p>
+    </div>
+</div>
+
+</body>
+</html>
